@@ -34,7 +34,7 @@ class SWidget extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: borderRadius,
           shape: shape,
-          color: AppColors.cardBgColor,
+          color: AppColors.cardColor,
         ),
       ),
     );

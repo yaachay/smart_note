@@ -47,7 +47,7 @@ class SText extends StatelessWidget {
                 ? lineWidth ?? double.infinity
                 : double.infinity,
             height: lineHeight,
-            color: AppColors.cardBgColor,
+            color: AppColors.cardColor,
           ),
         ).toList(),
       ),

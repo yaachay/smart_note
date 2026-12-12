@@ -38,11 +38,15 @@ class SImage extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: borderRadius,
               shape: shape,
-              color: AppColors.cardBgColor,
+              color: AppColors.cardColor,
             ),
           ),
         ),
-        placeholder ?? const Icon(Icons.photo, color: Colors.grey),
+        placeholder ??
+            Icon(
+              Icons.photo,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
       ],
     );
   }
