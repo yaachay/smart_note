@@ -49,14 +49,14 @@ void main() {
     );
     expect(find.byType(QuillSimpleToolbar), findsOneWidget);
 
-    await tester.tap(find.byIcon(Icons.lock_outline));
+    await tester.tap(find.byIcon(Icons.remove_red_eye));
     await tester.pumpAndSettle();
 
     expect(
       tester.widget<QuillEditor>(find.byType(QuillEditor)).controller.readOnly,
       isTrue,
     );
-    expect(find.byTooltip('Enable editing'), findsOneWidget);
+    expect(find.byIcon(Icons.edit), findsOneWidget);
     expect(find.byType(QuillSimpleToolbar), findsNothing);
 
     await tester.tap(find.byIcon(Icons.edit));
@@ -73,7 +73,7 @@ void main() {
       matching: find.byType(IconButton),
     );
     expect(appBarActions, findsNWidgets(4));
-    await tester.tap(appBarActions.at(1));
+    await tester.tap(find.byIcon(Icons.search));
     await tester.pumpAndSettle();
 
     expect(find.byType(Dialog), findsOneWidget);

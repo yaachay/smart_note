@@ -182,7 +182,7 @@ class SettingsPage extends ConsumerWidget {
       await ref.read(themeModeProvider.notifier).setThemeMode(mode);
     } catch (error) {
       if (context.mounted) {
-        _showSettingsError(context, error);
+        Toast.error(context, '${'settingsUpdateFailed'.tr()} $error');
       }
     }
   }
@@ -197,14 +197,8 @@ class SettingsPage extends ConsumerWidget {
       await ref.read(selectedLocaleProvider.notifier).setLocale(locale);
     } catch (error) {
       if (context.mounted) {
-        _showSettingsError(context, error);
+        Toast.error(context, '${'settingsUpdateFailed'.tr()} $error');
       }
     }
-  }
-
-  static void _showSettingsError(BuildContext context, Object error) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('${'settingsUpdateFailed'.tr()} ($error)')),
-    );
   }
 }

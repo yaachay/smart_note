@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-
-import 'app_colors.dart';
-import 'app_typography.dart';
+import 'package:smart_note/app/app.dart';
+import 'package:smart_note/core/core.dart';
 
 abstract final class AppTheme {
   static final lightTheme = _createTheme(Brightness.light);
@@ -53,6 +52,7 @@ abstract final class AppTheme {
         backgroundColor: backgroundColor,
         foregroundColor: colorScheme.onSurface,
         centerTitle: false,
+        titleTextStyle: AppStyles.titleMedium.semiBold,
       ),
       cardTheme: CardThemeData(
         color: surfaceColor,

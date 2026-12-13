@@ -2,8 +2,12 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_quill/flutter_quill.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:smart_note/app/app.dart';
+import 'package:smart_note/core/core.dart';
+import 'package:smart_note/features/notes/application/services/note_content_service.dart';
+import 'package:smart_note/features/notes/application/services/note_services.dart';
 import 'package:smart_note/features/notes/domain/models/models.dart';
 
 class EditorPage extends StatefulHookConsumerWidget {
@@ -17,9 +21,42 @@ class EditorPage extends StatefulHookConsumerWidget {
 class _EditorPageState extends ConsumerState<EditorPage> {
   @override
   Widget build(BuildContext context) {
-    final controller = useMemoized(QuillController.basic);
+    final controller = useMemoized(() {
+      final document = noteDocumentFromContent(widget.note?.content);
+      return QuillController(
+        document: document,
+        selection: TextSelection.collapsed(offset: document.length - 1),
+      );
+    }, [widget.note?.noteId, widget.note?.content]);
     final isReadOnly = useState(controller.readOnly);
+    final isSaving = useState(false);
     useEffect(() => controller.dispose, [controller]);
+
+    Future<void> saveNote() async {
+      if (isSaving.value) return;
+      isSaving.value = true;
+      try {
+        final content = noteDocumentToContent(controller.document);
+        final service = ref.read(noteServicesProvider.notifier);
+        final note = widget.note;
+        if (note == null) {
+          await service.createNote(content: content);
+        } else {
+          await service.updateNote(note, content: content);
+        }
+        if (context.mounted) context.pop();
+      } on NoteException catch (error) {
+        if (context.mounted) {
+          Toast.error(context, '${'failedToSaveNote'.tr()} $error');
+        }
+      } on ArgumentError catch (error) {
+        if (context.mounted) {
+          Toast.error(context, '${'failedToSaveNote'.tr()} $error');
+        }
+      } finally {
+        if (context.mounted) isSaving.value = false;
+      }
+    }
 
     return Scaffold(
       appBar: AppBar(
@@ -29,11 +66,24 @@ class _EditorPageState extends ConsumerState<EditorPage> {
             builder: (context, _) => Row(
               mainAxisSize: MainAxisSize.min,
               children: [
+                IconButton(
+                  tooltip: 'save'.tr(),
+                  onPressed: isSaving.value || isReadOnly.value
+                      ? null
+                      : saveNote,
+                  icon: isSaving.value
+                      ? const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.save_outlined),
+                ),
                 AnimatedSwitcher(
                   duration: const Duration(milliseconds: 300),
                   transitionBuilder: (child, animation) => SizeTransition(
                     sizeFactor: animation,
-                    axisAlignment: -1,
+                    alignment: Alignment.centerLeft,
                     axis: Axis.horizontal,
                     child: child,
                   ),
@@ -104,7 +154,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
                       showSmallButton: false,
                       showUnderLineButton: true,
                       showStrikeThrough: true,
-                      showInlineCode: true,
+                      showInlineCode: false,
                       showColorButton: true,
                       showBackgroundColorButton: true,
                       showClearFormat: true,
@@ -125,8 +175,8 @@ class _EditorPageState extends ConsumerState<EditorPage> {
                       showRedo: false,
                       showDirection: false,
                       showSearchButton: false,
-                      showSubscript: false,
-                      showSuperscript: false,
+                      showSubscript: true,
+                      showSuperscript: true,
                     ),
                   ),
           ),

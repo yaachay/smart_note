@@ -40,9 +40,9 @@ enum NetworkStatus {
   Color get foregroundColor {
     switch (this) {
       case NetworkStatus.connected:
-        return AppColors.success;
+        return Colors.white;
       case NetworkStatus.disconnected:
-        return AppColors.error;
+        return Colors.black;
     }
   }
 }

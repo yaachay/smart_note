@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/editor/presentation/editor_page.dart';
+import '../../features/notes/domain/models/note.dart';
 import '../../features/notes/presentation/notes_page.dart';
 import '../../features/settings/presentation/settings_page.dart';
 import 'route_names.dart';
@@ -19,7 +20,14 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: RouteNames.editor,
       name: RouteNames.editorName,
-      builder: (context, state) => const EditorPage(),
+      builder: (context, state) {
+        final extra = state.extra;
+        if (extra == null) return const EditorPage();
+        if (extra is! Note) {
+          throw ArgumentError.value(extra, 'state.extra', 'Expected a Note.');
+        }
+        return EditorPage(note: extra);
+      },
     ),
     GoRoute(
       path: RouteNames.settings,

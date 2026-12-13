@@ -46,43 +46,50 @@ class OverlayLayer extends HookConsumerWidget {
       return null;
     }, [status]);
 
-    return SafeArea(
-      child: Scaffold(
-        body: Column(
-          children: [
-            AnimatedSwitcher(
-              duration: const Duration(milliseconds: 300),
-              transitionBuilder: (child, animation) =>
-                  SizeTransition(sizeFactor: animation, child: child),
-              child: showOverlay.value
-                  ? Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(2),
-                      decoration: BoxDecoration(
-                        color: displayStatus.value?.backgroundColor,
-                      ),
-                      child: SeparatedRow(
-                        separatorBuilder: () => 8.hGap,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            displayStatus.value?.icon ?? Icons.info_outline,
-                            color: displayStatus.value?.foregroundColor,
-                          ),
-                          Text(
+    return Scaffold(
+      body: Column(
+        children: [
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 300),
+            transitionBuilder: (child, animation) =>
+                SizeTransition(sizeFactor: animation, child: child),
+            child: showOverlay.value
+                ? Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(2),
+                    decoration: BoxDecoration(
+                      color:
+                          displayStatus.value?.backgroundColor ??
+                          AppColors.primary,
+                    ),
+                    alignment: Alignment.center,
+                    child: SeparatedRow(
+                      separatorBuilder: () => 8.hGap,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          displayStatus.value?.icon,
+                          color: displayStatus.value?.foregroundColor,
+                          size: 16,
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.only(top: 2.0),
+                          child: Text(
                             displayStatus.value?.toString() ?? '',
-                            style: AppStyles.bodySmall.copyWith(
-                              color: displayStatus.value?.foregroundColor,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppStyles.bodyMedium.textColor(
+                              displayStatus.value?.foregroundColor,
                             ),
                           ),
-                        ],
-                      ),
-                    )
-                  : null,
-            ),
-            Expanded(child: child),
-          ],
-        ),
+                        ),
+                      ],
+                    ),
+                  )
+                : null,
+          ),
+          Expanded(child: child),
+        ],
       ),
     );
   }
