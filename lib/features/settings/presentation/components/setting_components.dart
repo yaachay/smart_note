@@ -12,19 +12,27 @@ class SettingComponent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SeparatedColumn(
-      padding: const EdgeInsets.all(20),
-      separatorBuilder: () => 10.vGap,
+      separatorBuilder: () => 5.vGap,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: AppStyles.bodyLarge),
+        Text(
+          title,
+          style: AppStyles.bodyMedium.copyWith(color: AppColors.primary),
+        ),
         Container(
-          padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
             color: AppColors.cardColor,
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(10),
           ),
           child: SeparatedColumn(
-            separatorBuilder: () => Divider(color: AppColors.dividerColor),
+            separatorBuilder: () => Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Divider(
+                color: AppColors.dividerColor,
+                thickness: 1,
+                height: 1.2,
+              ),
+            ),
             children: items,
           ),
         ),

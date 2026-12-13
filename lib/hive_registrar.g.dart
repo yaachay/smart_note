@@ -3,16 +3,19 @@
 // Check in to version control
 
 import 'package:hive_ce/hive_ce.dart';
-import 'package:smart_note/features/editor/domain/models/note.dart';
+import 'package:smart_note/core/auth/user.dart';
+import 'package:smart_note/features/notes/domain/models/note.dart';
 
 extension HiveRegistrar on HiveInterface {
   void registerAdapters() {
     registerAdapter(NoteAdapter());
+    registerAdapter(UserAdapter());
   }
 }
 
 extension IsolatedHiveRegistrar on IsolatedHiveInterface {
   void registerAdapters() {
     registerAdapter(NoteAdapter());
+    registerAdapter(UserAdapter());
   }
 }

@@ -1,7 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:smart_note/app/app.dart';
+import 'package:smart_note/core/core.dart';
 
 class NotesPage extends StatelessWidget {
   const NotesPage({super.key});
@@ -10,17 +12,22 @@ class NotesPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('myNotes'.tr()),
+        title: const Text('Smart Note'),
         actions: [
           IconButton(
             tooltip: 'settings'.tr(),
             onPressed: () => context.push(RouteNames.settings),
-            icon: const Icon(Icons.settings_outlined),
+            icon: SvgPicture.asset(
+              'assets/icons/settings.svg',
+              width: 24,
+              height: 24,
+              color: AppColors.textPrimaryColor,
+            ),
           ),
         ],
       ),
       body: Padding(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.fromLTRB(15, 10, 15, 50),
         child: Column(
           children: [
             TextField(
@@ -29,7 +36,7 @@ class NotesPage extends StatelessWidget {
                 prefixIcon: const Icon(Icons.search),
               ),
             ),
-            const SizedBox(height: 24),
+            24.vGap,
             Expanded(
               child: Center(
                 child: ConstrainedBox(
@@ -42,19 +49,19 @@ class NotesPage extends StatelessWidget {
                         size: 56,
                         color: Theme.of(context).colorScheme.primary,
                       ),
-                      const SizedBox(height: 16),
+                      16.vGap,
                       Text(
                         'noNotes'.tr(),
                         style: Theme.of(context).textTheme.titleLarge,
                         textAlign: TextAlign.center,
                       ),
-                      const SizedBox(height: 8),
+                      8.vGap,
                       Text(
                         'noNotesDescription'.tr(),
                         style: Theme.of(context).textTheme.bodyMedium,
                         textAlign: TextAlign.center,
                       ),
-                      const SizedBox(height: 20),
+                      20.vGap,
                       FilledButton.icon(
                         onPressed: () => context.push(RouteNames.editor),
                         icon: const Icon(Icons.add),

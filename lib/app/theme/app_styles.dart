@@ -68,7 +68,7 @@ abstract final class AppStyles {
   );
   static const TextStyle titleMedium = TextStyle(
     fontFamily: AppTypography.fontFamily,
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: FontWeight.w600,
   );
   static const TextStyle titleSmall = TextStyle(

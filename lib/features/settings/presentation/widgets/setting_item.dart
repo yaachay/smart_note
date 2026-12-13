@@ -10,42 +10,51 @@ class SettingItem extends StatelessWidget {
     super.key,
     this.leading,
     this.trailing,
+    this.onPressed,
   });
   final String title;
   final String description;
   final Widget? leading;
   final Widget? trailing;
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
-    return SeparatedRow(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      padding: const EdgeInsets.all(5),
-      separatorBuilder: () => 10.hGap,
-      children: [
-        ?leading,
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: AppStyles.titleMedium.copyWith(
-                  color: AppColors.textPrimaryColor,
+    return CupertinoBtn(
+      onPressed: onPressed,
+      padding: const EdgeInsets.fromLTRB(16, 8, 12, 8),
+      disabledColor: Colors.transparent,
+      child: SeparatedRow(
+        separatorBuilder: () => 10.hGap,
+        children: [
+          ?leading,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: AppStyles.bodyMedium.semiBold
+                      .textColor(AppColors.textPrimaryColor)
+                      .lineHeight(2),
                 ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                description,
-                style: AppStyles.bodySmall.copyWith(
-                  color: AppColors.textSecondaryColor,
+                Text(
+                  description,
+                  style: AppStyles.bodySmall
+                      .textColor(AppColors.textSecondaryColor)
+                      .lineHeight(1.5),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
-        ?trailing,
-      ],
+          ?trailing,
+          Icon(
+            Icons.arrow_forward_ios,
+            size: 18,
+            color: AppColors.textHintColor,
+          ),
+        ],
+      ),
     );
   }
 }

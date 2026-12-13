@@ -26,7 +26,7 @@ class CustomSheet extends StatelessWidget {
     super.key,
     this.title,
     this.child,
-    this.centerTitle = false,
+    this.centerTitle = true,
   });
   final String? title;
   final Widget? child;
@@ -35,21 +35,33 @@ class CustomSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SeparatedColumn(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.symmetric(horizontal: 20),
       separatorBuilder: () => 5.vGap,
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
+        5.vGap,
+        Container(
+          width: 40,
+          height: 5,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            color: AppColors.dividerColor,
+          ),
+        ),
         if (title != null)
           SizedBox(
             width: double.infinity,
             child: Text(
               title!,
               textAlign: centerTitle ? TextAlign.center : TextAlign.start,
-              style: AppStyles.titleLarge.copyWith(
+              style: AppStyles.titleMedium.copyWith(
                 color: AppColors.textPrimaryColor,
               ),
             ),
           ),
         ?child,
+        10.vGap,
       ],
     );
   }

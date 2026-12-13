@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:smart_note/app/app.dart';
 
 class CupertinoBtn extends StatelessWidget {
@@ -34,11 +35,11 @@ class CupertinoBtn extends StatelessWidget {
     return CupertinoButton(
       onPressed: onPressed,
       onLongPress: onLongPress,
-      color: color ?? AppColors.primary,
+      color: color ?? Colors.transparent,
       disabledColor: disabledColor ?? CupertinoColors.quaternarySystemFill,
       pressedOpacity: pressedOpacity ?? 0.5,
       borderRadius: borderRadius ?? BorderRadius.circular(8),
-      padding: padding,
+      padding: padding ?? EdgeInsets.zero,
       child:
           child ??
           Text(

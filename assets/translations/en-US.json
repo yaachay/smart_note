@@ -7,6 +7,8 @@
     "allNotes": "All Notes",
     "settings": "Settings",
     "account": "Account",
+    "guestMode": "Guest Mode",
+    "guestDescription": "Sign in with Google to unlock cloud sync and online access.",
     "appearance": "Appearance",
     "language": "Language",
     "welcome": "Welcome",

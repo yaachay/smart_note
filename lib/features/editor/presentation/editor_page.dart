@@ -4,7 +4,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:smart_note/app/app.dart';
-import 'package:smart_note/features/editor/domain/models/models.dart';
+import 'package:smart_note/features/notes/domain/models/models.dart';
 
 class EditorPage extends StatefulHookConsumerWidget {
   const EditorPage({super.key, this.note});
@@ -131,11 +131,11 @@ class _EditorPageState extends ConsumerState<EditorPage> {
                   ),
           ),
           Expanded(
-            child: Container(
-              padding: const EdgeInsets.all(8.0),
-              child: QuillEditor.basic(
-                controller: controller,
-                config: const QuillEditorConfig(),
+            child: QuillEditor.basic(
+              controller: controller,
+              config: QuillEditorConfig(
+                padding: const EdgeInsets.all(20),
+                placeholder: 'editorPlaceholder'.tr(),
               ),
             ),
           ),
