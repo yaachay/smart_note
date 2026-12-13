@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:smart_note/app/localization/app_localization.dart';
+import 'package:smart_note/core/core.dart';
 import 'package:smart_note/features/editor/presentation/editor_page.dart';
 import 'package:smart_note/features/notes/domain/models/note.dart';
 import 'package:smart_note/features/notes/domain/repositories/note_repo.dart';
@@ -140,7 +141,18 @@ void main() {
 
     await tester.tap(find.text('Selected note'));
     await tester.pumpAndSettle();
-    expect(find.text('Smart Note'), findsOneWidget);
+    expect(find.text('0 selected'), findsOneWidget);
+    expect(
+      tester
+          .widget<IconButton>(
+            find.ancestor(
+              of: find.byTooltip('Delete selected notes'),
+              matching: find.byType(IconButton),
+            ),
+          )
+          .onPressed,
+      isNull,
+    );
 
     await tester.longPress(find.text('Selected note'));
     await tester.pumpAndSettle();
@@ -200,7 +212,7 @@ class _MemoryNoteRepo implements NoteRepo {
   Future<void> update(Note note) async {
     final noteId = note.noteId;
     if (noteId == null || !_notes.containsKey(noteId)) {
-      throw const NoteRepoException('Note does not exist.');
+      throw const NoteException('Note does not exist.');
     }
     _notes[noteId] = note;
     updateCount++;

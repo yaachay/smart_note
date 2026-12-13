@@ -1,5 +1,6 @@
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:smart_note/core/auth/user.dart';
 
 import 'hive_boxes.dart';
 
@@ -13,4 +14,8 @@ final notesBoxProvider = Provider<Box<dynamic>>(
 
 final settingsBoxProvider = Provider<Box<dynamic>>(
   (ref) => Hive.box<dynamic>(HiveBoxes.settings),
+);
+
+final usersBoxProvider = Provider<Box<User>>(
+  (ref) => Hive.box<User>(HiveBoxes.users),
 );

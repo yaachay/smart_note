@@ -52,7 +52,9 @@ abstract final class AppTheme {
         backgroundColor: backgroundColor,
         foregroundColor: colorScheme.onSurface,
         centerTitle: false,
-        titleTextStyle: AppStyles.titleMedium.semiBold,
+        titleTextStyle: AppStyles.titleMedium.semiBold.textColor(
+          AppColors.primary,
+        ),
       ),
       cardTheme: CardThemeData(
         color: surfaceColor,

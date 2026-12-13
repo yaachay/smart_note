@@ -35,8 +35,9 @@ class NotesPage extends HookConsumerWidget {
           if (selectMode.value) ...[
             IconButton(
               tooltip: 'deleteSelectedNotes'.tr(),
-              onPressed: () =>
-                  _confirmDeleteSelected(context, ref, selectedNoteIds),
+              onPressed: selectedCount > 0
+                  ? () => _confirmDeleteSelected(context, ref, selectedNoteIds)
+                  : null,
               icon: const Icon(Icons.delete_outline),
             ),
             IconButton(

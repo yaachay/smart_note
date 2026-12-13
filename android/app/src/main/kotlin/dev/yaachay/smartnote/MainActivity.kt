@@ -1,4 +1,4 @@
-package com.example.smart_note
+package dev.yaachay.smartnote
 
 import io.flutter.embedding.android.FlutterActivity
 

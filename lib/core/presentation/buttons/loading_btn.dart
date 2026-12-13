@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:smart_note/app/app.dart';
@@ -27,8 +29,8 @@ class LoadingBtn extends HookWidget {
   final Widget? child;
   final String? text;
   final String? tooltip;
-  final VoidCallback? onPressed;
-  final VoidCallback? onLongPress;
+  final FutureOr<void> Function()? onPressed;
+  final FutureOr<void> Function()? onLongPress;
   final Widget? loadingIndicator;
   final Color? loadingColor;
   final double loadingIndicatorRadius;
@@ -51,15 +53,21 @@ class LoadingBtn extends HookWidget {
           ? null
           : () async {
               isLoading.value = true;
-              await Future.microtask(() => onPressed?.call());
-              isLoading.value = false;
+              try {
+                await onPressed?.call();
+              } finally {
+                isLoading.value = false;
+              }
             },
       onLongPress: isLoading.value
           ? null
           : () async {
               isLoading.value = true;
-              await Future.microtask(() => onLongPress?.call());
-              isLoading.value = false;
+              try {
+                await onLongPress?.call();
+              } finally {
+                isLoading.value = false;
+              }
             },
       color: color,
       foregroundColor: foregroundColor,

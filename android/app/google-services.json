@@ -1,0 +1,62 @@
+{
+  "project_info": {
+    "project_number": "573350854235",
+    "project_id": "yc-smart-note",
+    "storage_bucket": "yc-smart-note.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:573350854235:android:4a6a78998f87db999dc97e",
+        "android_client_info": {
+          "package_name": "dev.yaachay.smartnote"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "573350854235-4shqhbut0v0l6l0268nafh51rogbqant.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "dev.yaachay.smartnote",
+            "certificate_hash": "83208ca0b458f30f8e656d4c10e7840160d808bb"
+          }
+        },
+        {
+          "client_id": "573350854235-pgr6sc9qrj940rnsch84n9pj15o3lkbg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "dev.yaachay.smartnote",
+            "certificate_hash": "fe266338fffe454eda8a3f12a0ccc426cf7c0104"
+          }
+        },
+        {
+          "client_id": "573350854235-htl4r2p3if5ovtlhvisote7oj7ttlve2.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAjAUSuLd1wQChC2bh4_wMoK9w6c5LtC_E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "573350854235-htl4r2p3if5ovtlhvisote7oj7ttlve2.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "573350854235-aegavm6oap72lq71110trh0n8g5s94kt.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "dev.yaachay.smartnote"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

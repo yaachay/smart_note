@@ -1,7 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flextras/flextras.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:smart_note/app/app.dart';
 import 'package:smart_note/core/core.dart';
@@ -16,6 +19,13 @@ class SettingsPage extends ConsumerWidget {
     final themeMode = ref.watch(themeModeProvider);
     final selectedLocale = ref.watch(selectedLocaleProvider);
     final locales = ref.watch(supportedLocaleOptionsProvider);
+    final authState = ref.watch(authStateProvider);
+
+    ref.listen(authStateProvider, (previous, next) {
+      if (next.hasError && previous?.hasError != true) {
+        Toast.error(context, '${'failedToLoadAccount'.tr()} ${next.error}');
+      }
+    });
 
     return Scaffold(
       appBar: AppBar(title: Text('settings'.tr())),
@@ -24,7 +34,16 @@ class SettingsPage extends ConsumerWidget {
           separatorBuilder: () => 20.vGap,
           padding: const EdgeInsets.all(12),
           children: [
-            ProfileComponent(title: 'account'.tr()),
+            ProfileComponent(
+              title: 'account'.tr(),
+              user: authState.asData?.value,
+              isLoading: authState.isLoading,
+              isLoginSupported:
+                  GoogleLoginService.isSupported &&
+                  FirebaseInitializer.isInitialized,
+              onLogin: () => _signInWithGoogle(context, ref),
+              onLogout: () => _confirmSignOut(context, ref),
+            ),
             SettingComponent(
               title: 'appearance'.tr(),
               items: [
@@ -200,5 +219,58 @@ class SettingsPage extends ConsumerWidget {
         Toast.error(context, '${'settingsUpdateFailed'.tr()} $error');
       }
     }
+  }
+
+  static Future<void> _signInWithGoogle(
+    BuildContext context,
+    WidgetRef ref,
+  ) async {
+    try {
+      final user = await ref.read(authServiceProvider).signInWithGoogle();
+      if (context.mounted && user != null) {
+        Toast.success(context, 'signInSuccessful'.tr());
+      }
+    } on FirebaseAuthException catch (error) {
+      if (context.mounted) _showAuthError(context, error);
+    } on GoogleSignInException catch (error) {
+      if (context.mounted) _showAuthError(context, error);
+    } on HiveError catch (error) {
+      if (context.mounted) _showAuthError(context, error);
+    } on StateError catch (error) {
+      if (context.mounted) _showAuthError(context, error);
+    }
+  }
+
+  static Future<void> _confirmSignOut(
+    BuildContext context,
+    WidgetRef ref,
+  ) async {
+    final shouldSignOut = await showConfirmDialog(
+      context: context,
+      title: 'signOut'.tr(),
+      description: 'confirmSignOut'.tr(),
+      confirmText: 'signOut'.tr(),
+      cancelText: 'cancel'.tr(),
+    );
+    if (shouldSignOut != true || !context.mounted) return;
+
+    try {
+      await ref.read(authServiceProvider).signOut();
+      if (context.mounted) {
+        Toast.success(context, 'signOutSuccessful'.tr());
+      }
+    } on FirebaseAuthException catch (error) {
+      if (context.mounted) _showAuthError(context, error);
+    } on GoogleSignInException catch (error) {
+      if (context.mounted) _showAuthError(context, error);
+    } on HiveError catch (error) {
+      if (context.mounted) _showAuthError(context, error);
+    } on StateError catch (error) {
+      if (context.mounted) _showAuthError(context, error);
+    }
+  }
+
+  static void _showAuthError(BuildContext context, Object error) {
+    Toast.error(context, '${'authenticationFailed'.tr()} $error');
   }
 }

@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app/localization/app_localization.dart';
 import 'app/providers/app_providers.dart';
 import 'app_process.dart';
+import 'core/firebase/firebase.dart';
 import 'core/storage/hive_initializer.dart';
 
 Future<void> bootstrap() async {
@@ -13,6 +14,9 @@ Future<void> bootstrap() async {
   final preferences = await SharedPreferences.getInstance();
   await _syncEasyLocalizationLocale(preferences);
   await EasyLocalization.ensureInitialized();
+  if (FirebaseInitializer.isSupported) {
+    await FirebaseInitializer.initialize();
+  }
   await HiveInitializer.initialize();
 
   final startLocale = AppLocalization.localeForLanguageCode(

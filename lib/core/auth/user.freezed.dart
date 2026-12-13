@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$User {
 
-@HiveField(0)@JsonKey(name: 'userId') String? get userId;@HiveField(1)@JsonKey(name: 'userName') String? get userName;@HiveField(2)@JsonKey(name: 'userEmail') String? get userEmail;@HiveField(2)@JsonKey(name: 'photoURL') String? get photoURL;@HiveField(3)@JsonKey(name: 'createdAt') DateTime? get createdAt;
+@HiveField(0)@JsonKey(name: 'userId') String? get userId;@HiveField(1)@JsonKey(name: 'userName') String? get userName;@HiveField(2)@JsonKey(name: 'userEmail') String? get userEmail;@HiveField(3)@JsonKey(name: 'photoURL') String? get photoURL;@HiveField(4)@JsonKey(name: 'createdAt') DateTime? get createdAt;
 /// Create a copy of User
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,7 +48,7 @@ abstract mixin class $UserCopyWith<$Res>  {
   factory $UserCopyWith(User value, $Res Function(User) _then) = _$UserCopyWithImpl;
 @useResult
 $Res call({
-@HiveField(0)@JsonKey(name: 'userId') String? userId,@HiveField(1)@JsonKey(name: 'userName') String? userName,@HiveField(2)@JsonKey(name: 'userEmail') String? userEmail,@HiveField(2)@JsonKey(name: 'photoURL') String? photoURL,@HiveField(3)@JsonKey(name: 'createdAt') DateTime? createdAt
+@HiveField(0)@JsonKey(name: 'userId') String? userId,@HiveField(1)@JsonKey(name: 'userName') String? userName,@HiveField(2)@JsonKey(name: 'userEmail') String? userEmail,@HiveField(3)@JsonKey(name: 'photoURL') String? photoURL,@HiveField(4)@JsonKey(name: 'createdAt') DateTime? createdAt
 });
 
 
@@ -157,7 +157,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@HiveField(0)@JsonKey(name: 'userId')  String? userId, @HiveField(1)@JsonKey(name: 'userName')  String? userName, @HiveField(2)@JsonKey(name: 'userEmail')  String? userEmail, @HiveField(2)@JsonKey(name: 'photoURL')  String? photoURL, @HiveField(3)@JsonKey(name: 'createdAt')  DateTime? createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@HiveField(0)@JsonKey(name: 'userId')  String? userId, @HiveField(1)@JsonKey(name: 'userName')  String? userName, @HiveField(2)@JsonKey(name: 'userEmail')  String? userEmail, @HiveField(3)@JsonKey(name: 'photoURL')  String? photoURL, @HiveField(4)@JsonKey(name: 'createdAt')  DateTime? createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _User() when $default != null:
 return $default(_that.userId,_that.userName,_that.userEmail,_that.photoURL,_that.createdAt);case _:
@@ -178,7 +178,7 @@ return $default(_that.userId,_that.userName,_that.userEmail,_that.photoURL,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@HiveField(0)@JsonKey(name: 'userId')  String? userId, @HiveField(1)@JsonKey(name: 'userName')  String? userName, @HiveField(2)@JsonKey(name: 'userEmail')  String? userEmail, @HiveField(2)@JsonKey(name: 'photoURL')  String? photoURL, @HiveField(3)@JsonKey(name: 'createdAt')  DateTime? createdAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@HiveField(0)@JsonKey(name: 'userId')  String? userId, @HiveField(1)@JsonKey(name: 'userName')  String? userName, @HiveField(2)@JsonKey(name: 'userEmail')  String? userEmail, @HiveField(3)@JsonKey(name: 'photoURL')  String? photoURL, @HiveField(4)@JsonKey(name: 'createdAt')  DateTime? createdAt)  $default,) {final _that = this;
 switch (_that) {
 case _User():
 return $default(_that.userId,_that.userName,_that.userEmail,_that.photoURL,_that.createdAt);case _:
@@ -198,7 +198,7 @@ return $default(_that.userId,_that.userName,_that.userEmail,_that.photoURL,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@HiveField(0)@JsonKey(name: 'userId')  String? userId, @HiveField(1)@JsonKey(name: 'userName')  String? userName, @HiveField(2)@JsonKey(name: 'userEmail')  String? userEmail, @HiveField(2)@JsonKey(name: 'photoURL')  String? photoURL, @HiveField(3)@JsonKey(name: 'createdAt')  DateTime? createdAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@HiveField(0)@JsonKey(name: 'userId')  String? userId, @HiveField(1)@JsonKey(name: 'userName')  String? userName, @HiveField(2)@JsonKey(name: 'userEmail')  String? userEmail, @HiveField(3)@JsonKey(name: 'photoURL')  String? photoURL, @HiveField(4)@JsonKey(name: 'createdAt')  DateTime? createdAt)?  $default,) {final _that = this;
 switch (_that) {
 case _User() when $default != null:
 return $default(_that.userId,_that.userName,_that.userEmail,_that.photoURL,_that.createdAt);case _:
@@ -213,14 +213,14 @@ return $default(_that.userId,_that.userName,_that.userEmail,_that.photoURL,_that
 @JsonSerializable()
 
 class _User implements User {
-  const _User({@HiveField(0)@JsonKey(name: 'userId') required this.userId, @HiveField(1)@JsonKey(name: 'userName') required this.userName, @HiveField(2)@JsonKey(name: 'userEmail') required this.userEmail, @HiveField(2)@JsonKey(name: 'photoURL') required this.photoURL, @HiveField(3)@JsonKey(name: 'createdAt') this.createdAt});
+  const _User({@HiveField(0)@JsonKey(name: 'userId') required this.userId, @HiveField(1)@JsonKey(name: 'userName') required this.userName, @HiveField(2)@JsonKey(name: 'userEmail') required this.userEmail, @HiveField(3)@JsonKey(name: 'photoURL') required this.photoURL, @HiveField(4)@JsonKey(name: 'createdAt') this.createdAt});
   factory _User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);
 
 @override@HiveField(0)@JsonKey(name: 'userId') final  String? userId;
 @override@HiveField(1)@JsonKey(name: 'userName') final  String? userName;
 @override@HiveField(2)@JsonKey(name: 'userEmail') final  String? userEmail;
-@override@HiveField(2)@JsonKey(name: 'photoURL') final  String? photoURL;
-@override@HiveField(3)@JsonKey(name: 'createdAt') final  DateTime? createdAt;
+@override@HiveField(3)@JsonKey(name: 'photoURL') final  String? photoURL;
+@override@HiveField(4)@JsonKey(name: 'createdAt') final  DateTime? createdAt;
 
 /// Create a copy of User
 /// with the given fields replaced by the non-null parameter values.
@@ -255,7 +255,7 @@ abstract mixin class _$UserCopyWith<$Res> implements $UserCopyWith<$Res> {
   factory _$UserCopyWith(_User value, $Res Function(_User) _then) = __$UserCopyWithImpl;
 @override @useResult
 $Res call({
-@HiveField(0)@JsonKey(name: 'userId') String? userId,@HiveField(1)@JsonKey(name: 'userName') String? userName,@HiveField(2)@JsonKey(name: 'userEmail') String? userEmail,@HiveField(2)@JsonKey(name: 'photoURL') String? photoURL,@HiveField(3)@JsonKey(name: 'createdAt') DateTime? createdAt
+@HiveField(0)@JsonKey(name: 'userId') String? userId,@HiveField(1)@JsonKey(name: 'userName') String? userName,@HiveField(2)@JsonKey(name: 'userEmail') String? userEmail,@HiveField(3)@JsonKey(name: 'photoURL') String? photoURL,@HiveField(4)@JsonKey(name: 'createdAt') DateTime? createdAt
 });
 
 

@@ -47,19 +47,28 @@ class NoteCard extends HookWidget {
                   ? Checkbox(value: isSelected, onChanged: onSelecteChanged)
                   : null,
             ),
-            SeparatedColumn(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(content, maxLines: 4, overflow: TextOverflow.ellipsis),
-                if (createdAt != null && updatedAt != null)
+            Expanded(
+              child: SeparatedColumn(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                separatorBuilder: () => 2.vGap,
+                children: [
                   Text(
-                    (isModified ? updatedAt : createdAt).format,
-                    style: AppStyles.bodySmall.textColor(
-                      AppColors.textHintColor,
+                    content,
+                    maxLines: 4,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppStyles.bodyMedium.textColor(
+                      AppColors.textPrimaryColor,
                     ),
                   ),
-              ],
-              separatorBuilder: () => 2.vGap,
+                  if (createdAt != null && updatedAt != null)
+                    Text(
+                      (isModified ? updatedAt : createdAt).format,
+                      style: AppStyles.bodySmall.textColor(
+                        AppColors.textHintColor,
+                      ),
+                    ),
+                ],
+              ),
             ),
           ],
         ),
