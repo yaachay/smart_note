@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Note {
 
-@HiveField(0)@JsonKey(name: 'noteId') String? get noteId;@HiveField(1)@JsonKey(name: 'content') String? get content;@HiveField(2)@JsonKey(name: 'createdAt') DateTime? get createdAt;@HiveField(3)@JsonKey(name: 'updatedAt') DateTime? get updatedAt;
+@HiveField(0)@JsonKey(name: 'noteId') String? get noteId;@HiveField(1)@JsonKey(name: 'content') String? get content;@HiveField(2)@JsonKey(name: 'createdAt') DateTime? get createdAt;@HiveField(3)@JsonKey(name: 'updatedAt') DateTime? get updatedAt;@HiveField(4)@JsonKey(name: 'ownerId') String? get ownerId;
 /// Create a copy of Note
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $NoteCopyWith<Note> get copyWith => _$NoteCopyWithImpl<Note>(this as Note, _$ide
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Note&&(identical(other.noteId, noteId) || other.noteId == noteId)&&(identical(other.content, content) || other.content == content)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Note&&(identical(other.noteId, noteId) || other.noteId == noteId)&&(identical(other.content, content) || other.content == content)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.ownerId, ownerId) || other.ownerId == ownerId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,noteId,content,createdAt,updatedAt);
+int get hashCode => Object.hash(runtimeType,noteId,content,createdAt,updatedAt,ownerId);
 
 @override
 String toString() {
-  return 'Note(noteId: $noteId, content: $content, createdAt: $createdAt, updatedAt: $updatedAt)';
+  return 'Note(noteId: $noteId, content: $content, createdAt: $createdAt, updatedAt: $updatedAt, ownerId: $ownerId)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $NoteCopyWith<$Res>  {
   factory $NoteCopyWith(Note value, $Res Function(Note) _then) = _$NoteCopyWithImpl;
 @useResult
 $Res call({
-@HiveField(0)@JsonKey(name: 'noteId') String? noteId,@HiveField(1)@JsonKey(name: 'content') String? content,@HiveField(2)@JsonKey(name: 'createdAt') DateTime? createdAt,@HiveField(3)@JsonKey(name: 'updatedAt') DateTime? updatedAt
+@HiveField(0)@JsonKey(name: 'noteId') String? noteId,@HiveField(1)@JsonKey(name: 'content') String? content,@HiveField(2)@JsonKey(name: 'createdAt') DateTime? createdAt,@HiveField(3)@JsonKey(name: 'updatedAt') DateTime? updatedAt,@HiveField(4)@JsonKey(name: 'ownerId') String? ownerId
 });
 
 
@@ -65,13 +65,14 @@ class _$NoteCopyWithImpl<$Res>
 
 /// Create a copy of Note
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? noteId = freezed,Object? content = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? noteId = freezed,Object? content = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,Object? ownerId = freezed,}) {
   return _then(_self.copyWith(
 noteId: freezed == noteId ? _self.noteId : noteId // ignore: cast_nullable_to_non_nullable
 as String?,content: freezed == content ? _self.content : content // ignore: cast_nullable_to_non_nullable
 as String?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,
+as DateTime?,ownerId: freezed == ownerId ? _self.ownerId : ownerId // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -156,10 +157,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@HiveField(0)@JsonKey(name: 'noteId')  String? noteId, @HiveField(1)@JsonKey(name: 'content')  String? content, @HiveField(2)@JsonKey(name: 'createdAt')  DateTime? createdAt, @HiveField(3)@JsonKey(name: 'updatedAt')  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@HiveField(0)@JsonKey(name: 'noteId')  String? noteId, @HiveField(1)@JsonKey(name: 'content')  String? content, @HiveField(2)@JsonKey(name: 'createdAt')  DateTime? createdAt, @HiveField(3)@JsonKey(name: 'updatedAt')  DateTime? updatedAt, @HiveField(4)@JsonKey(name: 'ownerId')  String? ownerId)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Note() when $default != null:
-return $default(_that.noteId,_that.content,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.noteId,_that.content,_that.createdAt,_that.updatedAt,_that.ownerId);case _:
   return orElse();
 
 }
@@ -177,10 +178,10 @@ return $default(_that.noteId,_that.content,_that.createdAt,_that.updatedAt);case
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@HiveField(0)@JsonKey(name: 'noteId')  String? noteId, @HiveField(1)@JsonKey(name: 'content')  String? content, @HiveField(2)@JsonKey(name: 'createdAt')  DateTime? createdAt, @HiveField(3)@JsonKey(name: 'updatedAt')  DateTime? updatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@HiveField(0)@JsonKey(name: 'noteId')  String? noteId, @HiveField(1)@JsonKey(name: 'content')  String? content, @HiveField(2)@JsonKey(name: 'createdAt')  DateTime? createdAt, @HiveField(3)@JsonKey(name: 'updatedAt')  DateTime? updatedAt, @HiveField(4)@JsonKey(name: 'ownerId')  String? ownerId)  $default,) {final _that = this;
 switch (_that) {
 case _Note():
-return $default(_that.noteId,_that.content,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.noteId,_that.content,_that.createdAt,_that.updatedAt,_that.ownerId);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -197,10 +198,10 @@ return $default(_that.noteId,_that.content,_that.createdAt,_that.updatedAt);case
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@HiveField(0)@JsonKey(name: 'noteId')  String? noteId, @HiveField(1)@JsonKey(name: 'content')  String? content, @HiveField(2)@JsonKey(name: 'createdAt')  DateTime? createdAt, @HiveField(3)@JsonKey(name: 'updatedAt')  DateTime? updatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@HiveField(0)@JsonKey(name: 'noteId')  String? noteId, @HiveField(1)@JsonKey(name: 'content')  String? content, @HiveField(2)@JsonKey(name: 'createdAt')  DateTime? createdAt, @HiveField(3)@JsonKey(name: 'updatedAt')  DateTime? updatedAt, @HiveField(4)@JsonKey(name: 'ownerId')  String? ownerId)?  $default,) {final _that = this;
 switch (_that) {
 case _Note() when $default != null:
-return $default(_that.noteId,_that.content,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.noteId,_that.content,_that.createdAt,_that.updatedAt,_that.ownerId);case _:
   return null;
 
 }
@@ -212,13 +213,14 @@ return $default(_that.noteId,_that.content,_that.createdAt,_that.updatedAt);case
 @JsonSerializable()
 
 class _Note implements Note {
-  const _Note({@HiveField(0)@JsonKey(name: 'noteId') required this.noteId, @HiveField(1)@JsonKey(name: 'content') required this.content, @HiveField(2)@JsonKey(name: 'createdAt') this.createdAt, @HiveField(3)@JsonKey(name: 'updatedAt') this.updatedAt});
+  const _Note({@HiveField(0)@JsonKey(name: 'noteId') required this.noteId, @HiveField(1)@JsonKey(name: 'content') required this.content, @HiveField(2)@JsonKey(name: 'createdAt') this.createdAt, @HiveField(3)@JsonKey(name: 'updatedAt') this.updatedAt, @HiveField(4)@JsonKey(name: 'ownerId') this.ownerId});
   factory _Note.fromJson(Map<String, dynamic> json) => _$NoteFromJson(json);
 
 @override@HiveField(0)@JsonKey(name: 'noteId') final  String? noteId;
 @override@HiveField(1)@JsonKey(name: 'content') final  String? content;
 @override@HiveField(2)@JsonKey(name: 'createdAt') final  DateTime? createdAt;
 @override@HiveField(3)@JsonKey(name: 'updatedAt') final  DateTime? updatedAt;
+@override@HiveField(4)@JsonKey(name: 'ownerId') final  String? ownerId;
 
 /// Create a copy of Note
 /// with the given fields replaced by the non-null parameter values.
@@ -233,16 +235,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Note&&(identical(other.noteId, noteId) || other.noteId == noteId)&&(identical(other.content, content) || other.content == content)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Note&&(identical(other.noteId, noteId) || other.noteId == noteId)&&(identical(other.content, content) || other.content == content)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.ownerId, ownerId) || other.ownerId == ownerId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,noteId,content,createdAt,updatedAt);
+int get hashCode => Object.hash(runtimeType,noteId,content,createdAt,updatedAt,ownerId);
 
 @override
 String toString() {
-  return 'Note(noteId: $noteId, content: $content, createdAt: $createdAt, updatedAt: $updatedAt)';
+  return 'Note(noteId: $noteId, content: $content, createdAt: $createdAt, updatedAt: $updatedAt, ownerId: $ownerId)';
 }
 
 
@@ -253,7 +255,7 @@ abstract mixin class _$NoteCopyWith<$Res> implements $NoteCopyWith<$Res> {
   factory _$NoteCopyWith(_Note value, $Res Function(_Note) _then) = __$NoteCopyWithImpl;
 @override @useResult
 $Res call({
-@HiveField(0)@JsonKey(name: 'noteId') String? noteId,@HiveField(1)@JsonKey(name: 'content') String? content,@HiveField(2)@JsonKey(name: 'createdAt') DateTime? createdAt,@HiveField(3)@JsonKey(name: 'updatedAt') DateTime? updatedAt
+@HiveField(0)@JsonKey(name: 'noteId') String? noteId,@HiveField(1)@JsonKey(name: 'content') String? content,@HiveField(2)@JsonKey(name: 'createdAt') DateTime? createdAt,@HiveField(3)@JsonKey(name: 'updatedAt') DateTime? updatedAt,@HiveField(4)@JsonKey(name: 'ownerId') String? ownerId
 });
 
 
@@ -270,13 +272,14 @@ class __$NoteCopyWithImpl<$Res>
 
 /// Create a copy of Note
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? noteId = freezed,Object? content = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? noteId = freezed,Object? content = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,Object? ownerId = freezed,}) {
   return _then(_Note(
 noteId: freezed == noteId ? _self.noteId : noteId // ignore: cast_nullable_to_non_nullable
 as String?,content: freezed == content ? _self.content : content // ignore: cast_nullable_to_non_nullable
 as String?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,
+as DateTime?,ownerId: freezed == ownerId ? _self.ownerId : ownerId // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

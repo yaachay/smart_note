@@ -1,181 +1,118 @@
 # Smart Note
 
-A modern, offline-first note-taking application built with **Flutter**. Create, organize, and manage your notes with rich-text editing, Myanmar language support, and cloud synchronization.
+Smart Note is an offline-first Flutter app for creating and managing rich-text notes. It supports English and Myanmar, and can synchronize notes across devices signed in to the same Google account.
 
-## ✨ Features
+## Features
 
-- **Note Management** – Create, view, edit, and delete notes.
-- **Rich Text Editor** – Format notes with Flutter Quill.
-- **Offline-First** – Store and access notes locally without an internet connection.
-- **Myanmar Language Support** – Optimized typography using Noto Sans Myanmar.
-- **Google Authentication** – Sign in securely using your Google account.
-- **Cloud Synchronization** – Synchronize notes across devices using Firebase Realtime Database.
-- **Image Support** – Attach and store images using Firebase Storage.
-- **Automatic Synchronization** – Sync local changes when connectivity is available.
+- **Note management** – Create, edit, and delete notes; select and delete multiple notes.
+- **Rich-text editing** – Format text with Flutter Quill, use undo and redo, search within a document, and switch between edit and read-only modes.
+- **Local storage** – Notes are stored on-device with Hive CE and remain available offline.
+- **Account sign-in** – Sign in with Google using Firebase Authentication where supported.
+- **Cloud sync** – Authenticated notes are synchronized through Firebase Realtime Database. Changes are observed in real time, and pending operations are retried when connectivity returns.
+- **Sync and network status** – In-app banners report synchronization and connectivity changes.
+- **Appearance and language settings** – Choose system, light, or dark theme, and switch between English and Myanmar.
+- **App information** – View the installed app version and build number in Settings.
+- **Myanmar typography** – Noto Sans Myanmar fonts are included in multiple weights.
 
-<!-- > **Note:** Features are planned as part of the project roadmap and may not all be implemented yet. -->
+Synchronization merges notes using their update timestamps and uses deletion markers to propagate deletes. It is not a collaborative, character-by-character editing system.
 
-## 🛠️ Tech Stack
+## Technology
 
-| Technology                 | Purpose                            |
-| -------------------------- | ---------------------------------- |
-| Flutter & Dart             | Cross-platform development         |
-| Riverpod                   | State management                   |
-| Flutter Hooks              | Widget lifecycle and state helpers |
-| go_router                  | Navigation and routing             |
-| Hive CE                    | Local database                     |
-| Flutter Quill              | Rich-text editor                   |
-| Firebase Authentication    | User authentication                |
-| Firebase Realtime Database | Cloud note storage                 |
-| Firebase Storage           | Image storage                      |
-| Noto Sans Myanmar          | Myanmar typography                 |
+| Technology | Purpose |
+| --- | --- |
+| Flutter and Dart | Cross-platform application |
+| Riverpod and Flutter Hooks | State management and widget lifecycle |
+| go_router | Navigation |
+| Hive CE | Local notes, settings, account, and pending sync-operation storage |
+| Flutter Quill | Rich-text editing |
+| Firebase Authentication and Google Sign-In | Account authentication |
+| Firebase Realtime Database | Per-account remote note storage and change watching |
+| connectivity_plus | Network connectivity status |
+| easy_localization | English and Myanmar localization |
+| package_info_plus | Installed app version and build information |
 
-## 💻 Development Environment
+## Project structure
 
-| Tool                       | Version       |
-| -------------------------- | ------------- |
-| Flutter SDK                | 3.44.5        |
-| Dart SDK                   | 3.12.2        |
-| Android Studio             | Latest Stable |
-| Android SDK Platform       | Android 37    |
-| Android SDK Build-Tools    | 36.0.0        |
-| Android NDK                | 28.2.13676358 |
-| Android Command-line Tools | 22.0          |
-| Java (JDK)                 | 25.0.5.0.3    |
-| Visual Studio Code         | Latest Stable |
-| Git                        | Latest Stable |
-
-## 📁 Project Architecture
-
-Smart Note follows a **Feature-First Clean Architecture** approach.
+The code is organized by app-wide concerns and product features. Feature folders use the layers that currently exist for that feature; not every feature has every layer.
 
 ```text
 lib/
 ├── app/
-│   ├── app.dart
-│   ├── localization/
-│   ├── providers/
-│   ├── router/
-│   └── theme/
-│
+│   ├── localization/       # Supported locales and localization setup
+│   ├── providers/          # App-wide settings and locale providers
+│   ├── router/             # Routes and route names
+│   ├── theme/              # Colors, typography, and themes
+│   └── app.dart
 ├── core/
+│   ├── auth/               # Authentication state and user model
 │   ├── constants/
 │   ├── enums/
 │   ├── extensions/
-│   ├── firebase/
-│   ├── network/
+│   ├── firebase/           # Firebase initialization and service adapters
+│   ├── network/            # Connectivity monitoring
+│   ├── presentation/       # Shared buttons, dialogs, sheets, and widgets
 │   ├── services/
-│   ├── storage/
-│   ├── synchronization/
-│   ├── utils/
-│   ├── widgets/
-│   └── core.dart
-│
+│   ├── storage/            # Hive initialization and boxes
+│   ├── synchronization/    # Sync queue, remote merge, and sync status
+│   └── utils/
 ├── features/
 │   ├── editor/
-│   │   ├── application/
-│   │   ├── domain/
-│   │   ├── infrastructure/
 │   │   └── presentation/
-│   │
 │   ├── notes/
-│   │   ├── application/
-│   │   ├── domain/
-│   │   ├── infrastructure/
-│   │   └── presentation/
-│   │
-│   ├── settings/
-│   │   ├── application/
-│   │   ├── domain/
-│   │   ├── infrastructure/
-│   │   └── presentation/
-│
+│   │   ├── application/    # Note operations and content helpers
+│   │   ├── domain/         # Note model and repository contract
+│   │   ├── infrastructure/ # Repository implementation and use cases
+│   │   └── presentation/   # Notes list, cards, and empty states
+│   └── settings/
+│       └── presentation/   # Account, appearance, language, and app info
 ├── app_process.dart
 ├── bootstrap.dart
+├── firebase_options.dart
+├── hive_registrar.g.dart
 ├── main.dart
-└── overlay_layer.dart
+└── overlay_layer.dart      # Network and sync status banners
 ```
 
-## 🚀 Getting Started
+## Getting started
 
-### Installation
+### Requirements
 
-**1. Clone the repository**
+- Flutter SDK with Dart **3.12.2 or newer**, as specified in `pubspec.yaml`
+- A configured Firebase project for Google sign-in and cloud synchronization
+
+### Run locally
 
 ```bash
 git clone https://github.com/yaachay/smart_note.git
-```
-
-**2. Navigate to the project directory**
-
-```bash
 cd smart_note
-```
-
-**3. Install dependencies**
-
-```bash
 flutter pub get
-```
-
-**4. Run the application**
-
-```bash
 flutter run
 ```
 
-## 🔤 Font & Language Support
+For Firebase features, configure the app for your Firebase project, enable Google as an Authentication provider, and set up Realtime Database with access rules that restrict each signed-in user to their own `users/{uid}` data. The app includes generated Firebase options in `lib/firebase_options.dart`; replace or regenerate them when using a different Firebase project.
 
-Smart Note uses **Noto Sans Myanmar** as its primary font family.
+## Localization and fonts
 
-Supported font weights:
+Translations are in `assets/translations/en-US.json` and `assets/translations/my-MM.json`. The app uses the Noto Sans Myanmar family from `assets/fonts/` for Myanmar text.
 
-- Thin (100)
-- ExtraLight (200)
-- Light (300)
-- Regular (400)
-- Medium (500)
-- SemiBold (600)
-- Bold (700)
-- ExtraBold (800)
+## Code generation
 
-The application is designed to support both English and Myanmar Unicode text.
-
-## ⚙️ Code Generation
-
-Smart Note uses code generation for supported packages.
-
-**Generate code:**
+When changing models or generated code inputs, regenerate files with:
 
 ```bash
 dart run build_runner build --delete-conflicting-outputs
 ```
 
-**Watch for changes:**
+## Future work
 
-```bash
-dart run build_runner watch --delete-conflicting-outputs
-```
+- Image attachments
+- More advanced conflict resolution for simultaneous edits
+- Broader automated test coverage and performance tuning
 
-## 🗺️ Development Roadmap
-
-- [ ] Project foundation and architecture
-- [ ] App theme and typography
-- [ ] Local database configuration
-- [ ] Note CRUD operations
-- [ ] Rich-text editor integration
-- [ ] Image attachment support
-- [ ] Google authentication
-- [ ] Firebase Realtime Database integration
-- [ ] Firebase Storage integration
-- [ ] Offline-to-online synchronization
-- [ ] Conflict resolution
-- [ ] Testing and performance optimization
-
-## 👨‍💻 Author
+## Author
 
 **Yaa Chay**
 
-## 📄 License
+## License
 
-This project is currently public and not intended for public package distribution.
+This project is currently public and is not intended for public package distribution.

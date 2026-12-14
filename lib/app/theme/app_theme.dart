@@ -52,7 +52,7 @@ abstract final class AppTheme {
         backgroundColor: backgroundColor,
         foregroundColor: colorScheme.onSurface,
         centerTitle: false,
-        titleTextStyle: AppStyles.titleMedium.semiBold.textColor(
+        titleTextStyle: AppStyles.titleLarge.semiBold.textColor(
           AppColors.primary,
         ),
       ),

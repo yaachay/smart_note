@@ -9,8 +9,7 @@ enum NetworkStatus {
   bool get isConnected => this == NetworkStatus.connected;
   bool get isDisconnected => this == NetworkStatus.disconnected;
 
-  @override
-  String toString() {
+  String get message {
     switch (this) {
       case NetworkStatus.connected:
         return 'connectionRestored'.tr();
@@ -28,21 +27,12 @@ enum NetworkStatus {
     }
   }
 
-  Color get backgroundColor {
+  Color get color {
     switch (this) {
       case NetworkStatus.connected:
         return AppColors.success;
       case NetworkStatus.disconnected:
         return AppColors.error;
-    }
-  }
-
-  Color get foregroundColor {
-    switch (this) {
-      case NetworkStatus.connected:
-        return Colors.white;
-      case NetworkStatus.disconnected:
-        return Colors.black;
     }
   }
 }

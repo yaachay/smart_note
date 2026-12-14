@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:smart_note/core/services/uuid_service.dart';
+import 'package:smart_note/core/synchronization/synchronization_service.dart';
 import 'package:smart_note/features/notes/domain/models/note.dart';
 import 'package:smart_note/features/notes/domain/repositories/note_repo.dart';
 
@@ -10,15 +13,27 @@ Future<Note?> getNoteByIdUsecase(NoteRepo repo, String noteId) {
   return repo.getById(noteId);
 }
 
-Future<Note> createNoteUsecase(NoteRepo repo, {required String content}) async {
+Future<Note> createNoteUsecase(
+  NoteRepo repo, {
+  required String content,
+  String? ownerId,
+  SynchronizationService? synchronizationService,
+}) async {
   final now = DateTime.now().toUtc();
   final note = Note(
     noteId: UuidService.generate(),
     content: content,
     createdAt: now,
     updatedAt: now,
+    ownerId: ownerId,
   );
   await repo.create(note);
+  await _queueUpsert(
+    synchronizationService,
+    ownerId,
+    note,
+    activeUserId: ownerId,
+  );
   return note;
 }
 
@@ -26,6 +41,8 @@ Future<Note> updateNoteUsecase(
   NoteRepo repo,
   Note note, {
   required String content,
+  String? ownerId,
+  SynchronizationService? synchronizationService,
 }) async {
   final noteId = note.noteId;
   if (noteId == null || noteId.isEmpty) {
@@ -35,16 +52,52 @@ Future<Note> updateNoteUsecase(
   final updatedNote = note.copyWith(
     content: content,
     updatedAt: DateTime.now().toUtc(),
+    ownerId: ownerId ?? note.ownerId,
   );
   await repo.update(updatedNote);
+  await _queueUpsert(
+    synchronizationService,
+    updatedNote.ownerId,
+    updatedNote,
+    activeUserId: ownerId,
+  );
   return updatedNote;
 }
 
-Future<void> deleteNoteUsecase(NoteRepo repo, String noteId) {
+Future<void> deleteNoteUsecase(
+  NoteRepo repo,
+  String noteId, {
+  String? ownerId,
+  SynchronizationService? synchronizationService,
+}) async {
   if (noteId.isEmpty) {
     throw ArgumentError.value(noteId, 'noteId', 'Must not be empty.');
   }
-  return repo.delete(noteId);
+  final note = await repo.getById(noteId);
+  await repo.delete(noteId);
+  final syncOwnerId = note?.ownerId ?? ownerId;
+  if (syncOwnerId == null || synchronizationService == null) return;
+  await synchronizationService.enqueueDelete(syncOwnerId, noteId);
+  if (syncOwnerId == ownerId) {
+    unawaited(
+      synchronizationService.synchronize(syncOwnerId, showStatus: false),
+    );
+  }
+}
+
+Future<void> _queueUpsert(
+  SynchronizationService? synchronizationService,
+  String? noteOwnerId,
+  Note note, {
+  required String? activeUserId,
+}) async {
+  if (noteOwnerId == null || synchronizationService == null) return;
+  await synchronizationService.enqueueUpsert(noteOwnerId, note);
+  if (noteOwnerId == activeUserId) {
+    unawaited(
+      synchronizationService.synchronize(noteOwnerId, showStatus: false),
+    );
+  }
 }
 
 List<Note> sortNotesByUpdatedAt(Iterable<Note> notes) {

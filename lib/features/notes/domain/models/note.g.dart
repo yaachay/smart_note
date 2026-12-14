@@ -21,13 +21,14 @@ class NoteAdapter extends TypeAdapter<Note> {
       content: fields[1] as String?,
       createdAt: fields[2] as DateTime?,
       updatedAt: fields[3] as DateTime?,
+      ownerId: fields[4] as String?,
     );
   }
 
   @override
   void write(BinaryWriter writer, Note obj) {
     writer
-      ..writeByte(4)
+      ..writeByte(5)
       ..writeByte(0)
       ..write(obj.noteId)
       ..writeByte(1)
@@ -35,7 +36,9 @@ class NoteAdapter extends TypeAdapter<Note> {
       ..writeByte(2)
       ..write(obj.createdAt)
       ..writeByte(3)
-      ..write(obj.updatedAt);
+      ..write(obj.updatedAt)
+      ..writeByte(4)
+      ..write(obj.ownerId);
   }
 
   @override
@@ -62,6 +65,7 @@ _Note _$NoteFromJson(Map<String, dynamic> json) => _Note(
   updatedAt: json['updatedAt'] == null
       ? null
       : DateTime.parse(json['updatedAt'] as String),
+  ownerId: json['ownerId'] as String?,
 );
 
 Map<String, dynamic> _$NoteToJson(_Note instance) => <String, dynamic>{
@@ -69,4 +73,5 @@ Map<String, dynamic> _$NoteToJson(_Note instance) => <String, dynamic>{
   'content': instance.content,
   'createdAt': instance.createdAt?.toIso8601String(),
   'updatedAt': instance.updatedAt?.toIso8601String(),
+  'ownerId': instance.ownerId,
 };

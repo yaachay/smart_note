@@ -122,10 +122,8 @@ class ProfileComponent extends StatelessWidget {
   }
 
   Widget _buildAvatar() {
-    final photoUrl =
-        user?.photoURL ??
-        'https://cdn.i-scmp.com/sites/default/files/d8/images/methode/2020/06/08/4b0bdfc6-a639-11ea-8ea0-d7434be00753_image_hires_121748.jpg';
-    final haveAvatar = photoUrl.isEmpty;
+    final photoUrl = user?.photoURL;
+    final haveAvatar = photoUrl != null && photoUrl.isNotEmpty;
     const placeholder = Icon(
       CupertinoIcons.person_alt_circle_fill,
       size: 50,
@@ -141,15 +139,15 @@ class ProfileComponent extends StatelessWidget {
       ),
       child: ClipOval(
         child: haveAvatar
-            ? const Center(child: placeholder)
-            : CachedNetworkImage(
+            ? CachedNetworkImage(
                 imageUrl: photoUrl,
                 width: 50,
                 height: 50,
                 fit: BoxFit.cover,
                 errorWidget: (context, error, stackTrace) =>
                     const Center(child: placeholder),
-              ),
+              )
+            : const Center(child: placeholder),
       ),
     );
   }

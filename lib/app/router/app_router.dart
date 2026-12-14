@@ -6,6 +6,7 @@ import '../../features/editor/presentation/editor_page.dart';
 import '../../features/notes/domain/models/note.dart';
 import '../../features/notes/presentation/notes_page.dart';
 import '../../features/settings/presentation/settings_page.dart';
+import '../theme/app_colors.dart';
 import 'route_names.dart';
 
 final GoRouter appRouter = GoRouter(
@@ -15,24 +16,26 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: RouteNames.notes,
       name: RouteNames.notesName,
-      builder: (context, state) => const NotesPage(),
+      builder: (context, state) => _themeAwarePage(NotesPage.new),
     ),
     GoRoute(
       path: RouteNames.editor,
       name: RouteNames.editorName,
       builder: (context, state) {
         final extra = state.extra;
-        if (extra == null) return const EditorPage();
+        if (extra == null) {
+          return _themeAwarePage(EditorPage.new);
+        }
         if (extra is! Note) {
           throw ArgumentError.value(extra, 'state.extra', 'Expected a Note.');
         }
-        return EditorPage(note: extra);
+        return _themeAwarePage(() => EditorPage(note: extra));
       },
     ),
     GoRoute(
       path: RouteNames.settings,
       name: RouteNames.settingsName,
-      builder: (context, state) => const SettingsPage(),
+      builder: (context, state) => _themeAwarePage(SettingsPage.new),
     ),
   ],
   errorBuilder: (context, state) => Scaffold(
@@ -40,3 +43,10 @@ final GoRouter appRouter = GoRouter(
     body: Center(child: Text(state.error?.toString() ?? 'unknownError'.tr())),
   ),
 );
+
+Widget _themeAwarePage(Widget Function() buildPage) {
+  return ValueListenableBuilder<Brightness>(
+    valueListenable: AppColors.brightnessNotifier,
+    builder: (context, _, _) => buildPage(),
+  );
+}

@@ -26,6 +26,7 @@ abstract class Note with _$Note {
     @HiveField(1) @JsonKey(name: 'content') required String? content,
     @HiveField(2) @JsonKey(name: 'createdAt') DateTime? createdAt,
     @HiveField(3) @JsonKey(name: 'updatedAt') DateTime? updatedAt,
+    @HiveField(4) @JsonKey(name: 'ownerId') String? ownerId,
   }) = _Note;
 
   factory Note.fromJson(Map<String, dynamic> json) => _$NoteFromJson(json);

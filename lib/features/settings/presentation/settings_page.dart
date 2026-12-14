@@ -180,6 +180,7 @@ class SettingsPage extends ConsumerWidget {
                 ),
               ],
             ),
+            const AppInfoComponent(),
           ],
         ),
       ),

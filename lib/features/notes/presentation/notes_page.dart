@@ -17,6 +17,7 @@ class NotesPage extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final searchQuery = useState('');
+    final authState = ref.watch(authStateProvider);
     final notesAsync = ref.watch(noteServicesProvider);
     final selectedNoteIds = useState<Set<String>>({});
     final selectedCount = selectedNoteIds.value.length;
@@ -36,7 +37,12 @@ class NotesPage extends HookConsumerWidget {
             IconButton(
               tooltip: 'deleteSelectedNotes'.tr(),
               onPressed: selectedCount > 0
-                  ? () => _confirmDeleteSelected(context, ref, selectedNoteIds)
+                  ? () => _confirmDeleteSelected(
+                      context,
+                      ref,
+                      selectedNoteIds,
+                      selectMode,
+                    )
                   : null,
               icon: const Icon(Icons.delete_outline),
             ),
@@ -77,83 +83,109 @@ class NotesPage extends HookConsumerWidget {
             ),
             24.vGap,
             Expanded(
-              child: notesAsync.when(
-                data: (notes) {
-                  if (notes.isEmpty) {
-                    return NotesPlaceholder(
-                      title: 'noNotes'.tr(),
-                      description: 'noNotesDescription'.tr(),
-                      action: FilledButton.icon(
-                        onPressed: () => context.push(RouteNames.editor),
-                        icon: const Icon(Icons.add),
-                        label: Text('createNote'.tr()),
-                      ),
-                    );
-                  }
-
-                  final query = searchQuery.value.trim().toLowerCase();
-                  final filteredNotes = notes
-                      .map((e) => e)
-                      .where(
-                        (display) =>
-                            query.isEmpty ||
-                            notePlainText(display).contains(query),
+              child: RefreshIndicator(
+                onRefresh: () =>
+                    ref.read(noteServicesProvider.notifier).refresh(),
+                child: authState.isLoading
+                    ? _scrollablePlaceholder(
+                        child: const Center(child: CircularProgressIndicator()),
                       )
-                      .toList(growable: false);
-
-                  if (filteredNotes.isEmpty) {
-                    return NotesPlaceholder(
-                      title: 'noSearchResults'.tr(),
-                      description: 'noSearchResultsDescription'.tr(),
-                    );
-                  }
-
-                  return ListView.separated(
-                    padding: const EdgeInsets.only(bottom: 80),
-                    itemCount: filteredNotes.length,
-                    separatorBuilder: (context, index) => 8.vGap,
-                    itemBuilder: (context, index) {
-                      final note = filteredNotes[index];
-                      final noteId = note.noteId;
-                      return NoteCard(
-                        note,
-                        isSelectable: selectMode.value,
-                        isSelected:
-                            noteId != null &&
-                            selectedNoteIds.value.contains(noteId),
-                        onPressed: () {
-                          if (selectMode.value) {
-                            _setNoteSelected(
-                              selectedNoteIds,
-                              noteId,
-                              !selectedNoteIds.value.contains(noteId),
+                    : notesAsync.when(
+                        skipLoadingOnRefresh: false,
+                        skipLoadingOnReload: false,
+                        data: (notes) {
+                          if (notes.isEmpty) {
+                            return _scrollablePlaceholder(
+                              child: NotesPlaceholder(
+                                title: 'noNotes'.tr(),
+                                description: 'noNotesDescription'.tr(),
+                                action: FilledButton.icon(
+                                  onPressed: () =>
+                                      context.push(RouteNames.editor),
+                                  icon: const Icon(Icons.add),
+                                  label: Text('createNote'.tr()),
+                                ),
+                              ),
                             );
-                            return;
                           }
-                          context.push(RouteNames.editor, extra: note);
+
+                          final query = searchQuery.value.trim().toLowerCase();
+                          final filteredNotes = notes
+                              .where(
+                                (display) =>
+                                    query.isEmpty ||
+                                    notePlainText(display).contains(query),
+                              )
+                              .toList(growable: false);
+
+                          if (filteredNotes.isEmpty) {
+                            return _scrollablePlaceholder(
+                              child: NotesPlaceholder(
+                                title: 'noSearchResults'.tr(),
+                                description: 'noSearchResultsDescription'.tr(),
+                              ),
+                            );
+                          }
+
+                          return ListView.separated(
+                            physics: const AlwaysScrollableScrollPhysics(),
+                            padding: const EdgeInsets.only(bottom: 80),
+                            itemCount: filteredNotes.length,
+                            separatorBuilder: (context, index) => 8.vGap,
+                            itemBuilder: (context, index) {
+                              final note = filteredNotes[index];
+                              final noteId = note.noteId;
+                              return NoteCard(
+                                note,
+                                isSelectable: selectMode.value,
+                                isSelected:
+                                    noteId != null &&
+                                    selectedNoteIds.value.contains(noteId),
+                                onPressed: () {
+                                  if (selectMode.value) {
+                                    _setNoteSelected(
+                                      selectedNoteIds,
+                                      noteId,
+                                      !selectedNoteIds.value.contains(noteId),
+                                    );
+                                    return;
+                                  }
+                                  context.push(RouteNames.editor, extra: note);
+                                },
+                                onLongPressed: () {
+                                  selectMode.value = true;
+                                  _setNoteSelected(
+                                    selectedNoteIds,
+                                    noteId,
+                                    true,
+                                  );
+                                },
+                                onSelecteChanged: (value) => _setNoteSelected(
+                                  selectedNoteIds,
+                                  noteId,
+                                  value ?? false,
+                                ),
+                              );
+                            },
+                          );
                         },
-                        onLongPressed: () {
-                          selectMode.value = true;
-                          _setNoteSelected(selectedNoteIds, noteId, true);
-                        },
-                        onSelecteChanged: (value) => _setNoteSelected(
-                          selectedNoteIds,
-                          noteId,
-                          value ?? false,
+                        error: (error, stackTrace) => _scrollablePlaceholder(
+                          child: NotesPlaceholder(
+                            title: 'failedToLoadNotes'.tr(),
+                            action: TextButton(
+                              onPressed: () => ref
+                                  .read(noteServicesProvider.notifier)
+                                  .refresh(),
+                              child: Text('retry'.tr()),
+                            ),
+                          ),
                         ),
-                      );
-                    },
-                  );
-                },
-                error: (error, stackTrace) => NotesPlaceholder(
-                  title: 'failedToLoadNotes'.tr(),
-                  action: TextButton(
-                    onPressed: () =>
-                        ref.read(noteServicesProvider.notifier).refresh(),
-                    child: Text('retry'.tr()),
-                  ),
-                ),
-                loading: () => const Center(child: CircularProgressIndicator()),
+                        loading: () => _scrollablePlaceholder(
+                          child: const Center(
+                            child: CircularProgressIndicator(),
+                          ),
+                        ),
+                      ),
               ),
             ),
           ],
@@ -168,6 +200,15 @@ class NotesPage extends HookConsumerWidget {
           : null,
     );
   }
+}
+
+Widget _scrollablePlaceholder({required Widget child}) {
+  return LayoutBuilder(
+    builder: (context, constraints) => ListView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      children: [SizedBox(height: constraints.maxHeight, child: child)],
+    ),
+  );
 }
 
 void _setNoteSelected(
@@ -190,6 +231,7 @@ Future<void> _confirmDeleteSelected(
   BuildContext context,
   WidgetRef ref,
   ValueNotifier<Set<String>> selectedNoteIds,
+  ValueNotifier<bool> selectMode,
 ) async {
   final noteIds = List<String>.of(selectedNoteIds.value);
   if (noteIds.isEmpty) return;
@@ -217,6 +259,9 @@ Future<void> _confirmDeleteSelected(
 
   if (!context.mounted) return;
   selectedNoteIds.value = failedIds;
+  if (selectedNoteIds.value.isEmpty) {
+    selectMode.value = false;
+  }
   if (firstError != null) {
     Toast.error(context, '${'failedToDeleteNote'.tr()} $firstError');
   }

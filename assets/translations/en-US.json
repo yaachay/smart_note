@@ -1,6 +1,10 @@
 {
     "appName": "Smart Note",
     "appTagline": "Your thoughts, organized.",
+    "appInformation": "About this app",
+    "version": "Version",
+    "buildNumber": "Build number",
+    "appInfoLoadFailed": "Unable to load app information.",
     "home": "Home",
     "notes": "Notes",
     "myNotes": "My Notes",

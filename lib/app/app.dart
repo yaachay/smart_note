@@ -1,8 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:smart_note/core/core.dart';
 
 import '../overlay_layer.dart';
 import 'router/app_router.dart';
@@ -20,14 +18,9 @@ export 'theme/app_theme.dart';
 export 'theme/app_typography.dart';
 
 class SmartNoteApp extends StatefulWidget {
-  const SmartNoteApp({
-    required this.themeMode,
-    required this.networkStatus,
-    super.key,
-  });
+  const SmartNoteApp({required this.themeMode, super.key});
 
   final ThemeMode themeMode;
-  final AsyncValue<NetworkStatus> networkStatus;
 
   @override
   State<SmartNoteApp> createState() => _SmartNoteAppState();
@@ -94,12 +87,7 @@ class _SmartNoteAppState extends State<SmartNoteApp>
             const _FlutterQuillFallbackDelegate(),
           ],
           routerConfig: appRouter,
-          builder: (context, child) {
-            return OverlayLayer(
-              networkStatus: widget.networkStatus,
-              child: child!,
-            );
-          },
+          builder: OverlayLayer.new,
           themeAnimationDuration: const Duration(milliseconds: 200),
           themeAnimationCurve: Curves.easeInOut,
         );

@@ -4,11 +4,13 @@
 
 import 'package:hive_ce/hive_ce.dart';
 import 'package:smart_note/core/auth/user.dart';
+import 'package:smart_note/core/synchronization/sync_model.dart';
 import 'package:smart_note/features/notes/domain/models/note.dart';
 
 extension HiveRegistrar on HiveInterface {
   void registerAdapters() {
     registerAdapter(NoteAdapter());
+    registerAdapter(SyncOperationAdapter());
     registerAdapter(UserAdapter());
   }
 }
@@ -16,6 +18,7 @@ extension HiveRegistrar on HiveInterface {
 extension IsolatedHiveRegistrar on IsolatedHiveInterface {
   void registerAdapters() {
     registerAdapter(NoteAdapter());
+    registerAdapter(SyncOperationAdapter());
     registerAdapter(UserAdapter());
   }
 }
